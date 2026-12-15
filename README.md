@@ -1,5 +1,7 @@
 # CAP V-SAR — Air Manager 4.2+ instruments
 
+[RAP Skylane Beta 1](docs/C182T_RAP_BETA1.md) includes local Linux builds for the CAP 182T and turbo T182T, installation steps and simulator test results.
+
 Current project release: **v0.1**. The `VERSION` file and matching Git tag are
 the project-wide release identifier; Air Manager's integer instrument revision
 fields remain independent.

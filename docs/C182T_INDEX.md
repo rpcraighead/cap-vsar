@@ -1,5 +1,7 @@
 # CAP 487 Cessna 182T: which document is authoritative for what
 
+For the RAP 182T and T182T variants, follow the [Beta 1 build and test notes](C182T_RAP_BETA1.md). The base aircraft documentation follows.
+
 The aircraft is built locally by `scripts/build_c182t_package.py` from the
 Laminar C172SP G1000 (cockpit and systems) and a pinned GPL FlightGear C182
 exterior. These documents describe it; when two disagree, the one listed here
