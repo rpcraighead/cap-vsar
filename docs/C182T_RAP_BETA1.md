@@ -1,5 +1,7 @@
 # RAP Skylane 1.0.0 Beta 1
 
+[Windows x64 installer and setup guide](../windows/rap-skylane-beta1/README.md)
+
 Build the CAP 487 Skylane 182T and Turbo Skylane T182T for X-Plane 12. Tested on Linux x86-64 with X-Plane 12.4.4. This tag covers the aircraft only. For simulation use only.
 
 ## Build locally
