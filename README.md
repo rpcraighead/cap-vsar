@@ -38,20 +38,22 @@ documentation they were built from.
 |---|---|---|
 | **Cessna 182T NAV III (G1000 CAP)** | `X-Plane 12/Aircraft/CAP/Cessna 182T NAV III/` | Local CAP 487 prototype using the installed Laminar G1000 cockpit and a pinned GPL FlightGear C182 exterior. The builder supplies 230 HP IO-540 data, a 3-blade constant-speed prop, 87 gal usable fuel and C182T limits. Generated via `scripts/build_c182t_package.py`; see the [GPL production plan](docs/FLIGHTGEAR_C182_GPL_PLAN.md) before distributing anything. |
 
-| Web Application / Service | URL / Port | What it is |
+Paths are relative to the instructor-configured exercise server. This is simulation software, not an operational CAP system.
+
+| Web Application / Service | Path | What it is |
 |---|---|---|
-| **Participant Home** | `https://192.0.2.151/` | One role-aware, authenticated front door for the participant applications |
-| **Mission Base Headset Radio** | `https://192.0.2.151/radio` | APX 4500 / EFJohnson 5300 instrument faces, live Mumble voice, touch or spacebar PTT; [headset and HTTPS setup](docs/mission-base-radio/README.md) |
-| Legacy MRO Text Console | `https://192.0.2.151/radio-legacy` | Previous APX 6500 / Icom training console, typed messages, sidetones and Form 110 log |
-| Instructor Console | `https://192.0.2.151/instructor` | Exercise scenario management, map-pin beacon placement, propagation fault injection |
-| Mission Base Console | `https://192.0.2.151/base` | Situational-awareness map (hidden beacon truth), reporting-aircraft bearing entry, pairwise bearing cuts and confidence area |
-| Debrief Console | `https://192.0.2.151/debrief` | Recorded flight replay against truth, CPA, track efficiency, bearing error scoring |
-| Flight Planner | `https://192.0.2.151/planner/` | Pre-flight navigation log, geodetic CAP search patterns (SS, CS, PS), FMS export |
+| **Participant Home** | `/` | One role-aware, authenticated front door for the participant applications |
+| **Mission Base Headset Radio** | `/radio` | APX 4500 / EFJohnson 5300 instrument faces, live Mumble voice, touch or spacebar PTT; [headset and HTTPS setup](docs/mission-base-radio/README.md) |
+| Legacy MRO Text Console | `/radio-legacy` | Previous APX 6500 / Icom training console, typed messages, sidetones and Form 110 log |
+| Instructor Console | `/instructor` | Exercise scenario management, map-pin beacon placement, propagation fault injection |
+| Mission Base Console | `/base` | Situational-awareness map (hidden beacon truth), reporting-aircraft bearing entry, pairwise bearing cuts and confidence area |
+| Debrief Console | `/debrief` | Recorded flight replay against truth, CPA, track efficiency, bearing error scoring |
+| Flight Planner | `/planner/` | Pre-flight navigation log, geodetic CAP search patterns (SS, CS, PS), FMS export |
 
 
 ## Architecture
 
-Per plan §5.2 the propagation engine does **not** live in Air Manager — Lua has
+The propagation engine does **not** live in Air Manager — Lua has
 neither terrain probing nor network access. It is an XPPython3 plugin in X-Plane
 that publishes `cap/df/*`, and these faceplates are a pure display-and-control
 layer that subscribes to it.
@@ -62,7 +64,7 @@ X-Plane 12
         radio horizon, terrain and airframe line-of-sight,
         wing blanking, cone of confusion, 406 burst cadence,
         bearing averaging, C/S decode;
-        also the sim bridge through https://192.0.2.151
+        also the sim bridge through the exercise server
         │
         ├── cap/df/*  datarefs ──────────► Becker 517 faceplate
         │   ◄── panel inputs ─────────────  RHOTHETA RT-600 faceplate
@@ -168,6 +170,10 @@ What is left is on the exercise console rather than here — see
 `docs/DATAREF_CONTRACT.md` Part 4. The important one: a 406 scenario must set
 `beacon_freq_hz` to a channel the 517 lacks, or both heads hear the beacon and
 the coverage lesson does not land.
+
+## Review and acceptance
+
+Use synthetic exercise data and an isolated simulator setup. Treat headless tests as a first pass; before a crew exercise, verify instructor, base, and aircrew roles separately, check audio routing, and confirm that a debrief can reconstruct the run. Keep internal communications plans out of public examples and screenshots.
 
 ## Installing
 
