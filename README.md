@@ -4,6 +4,18 @@ Current project release: **v0.1**. The `VERSION` file and matching Git tag are
 the project-wide release identifier; Air Manager's integer instrument revision
 fields remain independent.
 
+## Project at a glance
+
+**Who it serves:** Search-and-rescue instructors, simulated aircrew, and mission-base staff. The goal is to rehearse a shared exercise without starting an aircraft.
+
+**What this repository contains:** Air Manager instruments, an observer panel, and supporting simulation components and documentation. A complete multi-station exercise also needs the documented simulator and service setup.
+
+**How to evaluate it:** Start with the [architecture](#architecture), [installation](#installing), or [test instructions](#running-the-tests). The headless engine and faceplate tests don't require a running copy of X-Plane or Air Manager. They don't replace a live multi-station check.
+
+**Related release verification:** A [separate CT206H simulator report](https://github.com/rpcraighead/RAP-XP12-CT206H/blob/main/DUAL-GMA-TEST.md) documents an operator-control regression, retest, and rollback verification, and identifies what remains untested on native Windows.
+
+**Scope:** Desktop simulation and training development only. Not operational avionics or evidence of a unit-wide rollout.
+
 Instrument layer for the CAP V-SAR training simulator (Implementation Plan
 v0.8, `~/Documents/CAP_V-SAR_Implementation_Plan_v0.8.docx`). Six instruments
 targeting Air Manager 4.2 and forward-compatible with Air Manager 5, plus the
